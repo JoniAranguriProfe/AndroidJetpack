@@ -11,11 +11,11 @@ class PeliculasViewModel(private val peliculasRepository: PeliculasRepository) :
     private var _peliculas = MutableLiveData<List<Pelicula>>()
     val peliculas: LiveData<List<Pelicula>> = _peliculas
 
-     fun obtenerPeliculas() {
+    fun obtenerPeliculas() {
         _showLoading.value = true
         viewModelScope.launch {
             try {
-                peliculasRepository.obtenerPeliculas().map {
+                peliculasRepository.obtenerPeliculas().also {
                     _peliculas.postValue(it)
                 }
             } catch (e: Exception) {
