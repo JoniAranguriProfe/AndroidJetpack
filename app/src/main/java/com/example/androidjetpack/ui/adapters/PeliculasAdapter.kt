@@ -6,7 +6,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.androidjetpack.R
-import com.example.androidjetpack.data.Pelicula
+import com.example.androidjetpack.domain.model.Pelicula
 import com.example.androidjetpack.helpers.ImageManager
 
 class PeliculasAdapter(val listener: PeliculaClickListener) :

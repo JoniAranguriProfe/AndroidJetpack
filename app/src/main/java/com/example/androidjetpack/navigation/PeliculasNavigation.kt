@@ -1,6 +1,6 @@
 package com.example.androidjetpack.navigation
 
-import com.example.androidjetpack.data.Pelicula
+import com.example.androidjetpack.domain.model.Pelicula
 
 interface PeliculasNavigation {
     fun navigateToPeliculas()
