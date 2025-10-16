@@ -7,7 +7,7 @@ import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.commit
 import com.example.androidjetpack.R
-import com.example.androidjetpack.data.Pelicula
+import com.example.androidjetpack.domain.model.Pelicula
 import com.example.androidjetpack.navigation.PeliculasNavigation
 import com.example.androidjetpack.ui.fragments.*
 

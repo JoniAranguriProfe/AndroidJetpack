@@ -1,9 +1,6 @@
 package com.example.androidjetpack.ui.fragments
 
-import android.annotation.SuppressLint
-import android.content.Context
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,7 +8,8 @@ import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.RecyclerView
 import com.example.androidjetpack.R
-import com.example.androidjetpack.data.Pelicula
+import com.example.androidjetpack.data.datasource.local.JetpackDatabaseManager
+import com.example.androidjetpack.domain.model.Pelicula
 import com.example.androidjetpack.data.repository.PeliculasRepositoryImpl
 import com.example.androidjetpack.providers.PeliculasProvider
 import com.example.androidjetpack.ui.adapters.PeliculasAdapter
@@ -19,9 +17,6 @@ import com.example.androidjetpack.ui.adapters.helpers.GridItemDecoration
 import com.example.androidjetpack.viewmodels.PeliculasViewModel
 import com.example.androidjetpack.viewmodels.factories.PeliculasViewModelFactory
 import com.google.android.material.floatingactionbutton.FloatingActionButton
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.schedulers.Schedulers
-import java.util.concurrent.TimeUnit
 
 class PeliculasFragment : BaseFragment() {
 
@@ -30,7 +25,9 @@ class PeliculasFragment : BaseFragment() {
     private lateinit var fabAgregar: FloatingActionButton
     private val peliculasViewModel: PeliculasViewModel by viewModels {
         PeliculasViewModelFactory(
-            PeliculasRepositoryImpl(PeliculasProvider())
+            PeliculasRepositoryImpl(
+                JetpackDatabaseManager.getInstance(requireContext()).peliculasDao()
+            )
         )
     }
 

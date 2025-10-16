@@ -7,8 +7,11 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
+import androidx.fragment.app.viewModels
 import com.example.androidjetpack.R
-import com.example.androidjetpack.data.Pelicula
+import com.example.androidjetpack.data.datasource.local.JetpackDatabaseManager
+import com.example.androidjetpack.data.repository.PeliculasRepositoryImpl
+import com.example.androidjetpack.domain.model.Pelicula
 import com.example.androidjetpack.helpers.validadorformulario.*
 import com.example.androidjetpack.helpers.validadorformulario.ValidadorAnio.Companion.VALIDADOR_ANIO
 import com.example.androidjetpack.helpers.validadorformulario.ValidadorCalificacion.Companion.VALIDADOR_CALIFICACION
@@ -17,6 +20,8 @@ import com.example.androidjetpack.helpers.validadorformulario.ValidadorGenero.Co
 import com.example.androidjetpack.helpers.validadorformulario.ValidadorIdioma.Companion.VALIDADOR_IDIOMA
 import com.example.androidjetpack.helpers.validadorformulario.ValidadorImagen.Companion.VALIDADOR_IMAGEN
 import com.example.androidjetpack.helpers.validadorformulario.ValidadorNombre.Companion.VALIDADOR_NOMBRE
+import com.example.androidjetpack.viewmodels.PeliculasViewModel
+import com.example.androidjetpack.viewmodels.factories.PeliculasViewModelFactory
 
 class CrearPeliculaFragment : BaseFragment() {
 
@@ -29,6 +34,13 @@ class CrearPeliculaFragment : BaseFragment() {
     private lateinit var etImagen: EditText
     private lateinit var buttonCrear: Button
     private val validadorFormulario = ValidadorFormularios()
+    private val peliculasViewModel: PeliculasViewModel by viewModels {
+        PeliculasViewModelFactory(
+            PeliculasRepositoryImpl(
+                JetpackDatabaseManager.getInstance(requireContext()).peliculasDao()
+            )
+        )
+    }
 
     companion object {
         fun newInstance(): CrearPeliculaFragment = CrearPeliculaFragment()
@@ -66,10 +78,7 @@ class CrearPeliculaFragment : BaseFragment() {
         validarCampos()
         if (datosValidos()) {
             val pelicula = crearObjetoPelicula()
-            // TODO crear pelicula dentro de la DB
-            Toast
-                .makeText(requireContext(), "Película agregada correctamente", Toast.LENGTH_LONG)
-                .show()
+            peliculasViewModel.agregarPelicula(pelicula)
             volver()
         }
     }
@@ -105,6 +114,7 @@ class CrearPeliculaFragment : BaseFragment() {
                 etImagen.error.isNullOrEmpty()
 
     private fun crearObjetoPelicula() = Pelicula(
+        identificador = null,
         etNombre.text.toString(),
         etDescripcion.text.toString(),
         etGenero.text.toString(),

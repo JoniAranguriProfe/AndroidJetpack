@@ -5,9 +5,14 @@ import android.view.*
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.viewModels
 import com.example.androidjetpack.R
-import com.example.androidjetpack.data.Pelicula
+import com.example.androidjetpack.data.datasource.local.JetpackDatabaseManager
+import com.example.androidjetpack.data.repository.PeliculasRepositoryImpl
+import com.example.androidjetpack.domain.model.Pelicula
 import com.example.androidjetpack.helpers.ImageManager
+import com.example.androidjetpack.viewmodels.PeliculasViewModel
+import com.example.androidjetpack.viewmodels.factories.PeliculasViewModelFactory
 
 class PeliculaDetallesFragment : BaseFragment() {
 
@@ -19,6 +24,13 @@ class PeliculaDetallesFragment : BaseFragment() {
     private lateinit var txtLenguaje: TextView
     private lateinit var txtDescripcion: TextView
     private var pelicula: Pelicula? = null
+    private val peliculasViewModel: PeliculasViewModel by viewModels {
+        PeliculasViewModelFactory(
+            PeliculasRepositoryImpl(
+                JetpackDatabaseManager.getInstance(requireContext()).peliculasDao()
+            )
+        )
+    }
 
     companion object {
         private const val PELICULA = "Pelicula"
@@ -94,7 +106,9 @@ class PeliculaDetallesFragment : BaseFragment() {
         AlertDialog.Builder(requireContext())
             .setTitle(R.string.eliminar_pelicula)
             .setPositiveButton(R.string.eliminar) { _, _ ->
-                // TODO eliminar película
+                pelicula?.let {
+                    peliculasViewModel.borrarPelicula(it)
+                }
                 volver()    // Volver cuando la película se haya eliminado
             }
             .show()
