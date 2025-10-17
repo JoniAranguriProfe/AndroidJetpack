@@ -1,7 +1,7 @@
 package com.example.androidjetpack.domain.model
 
 import android.os.Parcelable
-import com.example.androidjetpack.data.entities.PeliculaEntity
+import androidx.recyclerview.widget.DiffUtil.ItemCallback
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize
@@ -17,5 +17,14 @@ class Pelicula(
 ) : Parcelable {
     fun getCalificacionFormateada(): String {
         return "$calificacion/10"
+    }
+
+    companion object {
+        val diffCallback = object : ItemCallback<Pelicula>() {
+            override fun areContentsTheSame(oldItem: Pelicula, newItem: Pelicula) =
+                oldItem.identificador == newItem.identificador
+
+            override fun areItemsTheSame(oldItem: Pelicula, newItem: Pelicula) = oldItem == newItem
+        }
     }
 }
