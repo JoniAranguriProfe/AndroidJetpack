@@ -60,17 +60,9 @@ class PeliculaDetallesFragment : BaseFragment() {
     }
 
     private fun actualizarUI() {
-        binding ?: return
         pelicula?.let {
             cargarThumbnail(it.imagen)
-            with(binding!!) {
-                textViewTitulo.text = it.nombre
-                textViewEstrellas.text = it.getCalificacionFormateada()
-                textViewGenero.text = it.genero
-                textViewFechaLanzamiento.text = it.anio.toString()
-                textViewLenguaje.text = it.idioma
-                textViewDescripcion.text = it.descripcion
-            }
+            binding?.peliculaDataBinding = it
         }
     }
 
