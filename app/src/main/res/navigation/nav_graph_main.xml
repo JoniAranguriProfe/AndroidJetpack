@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph_main"
+    app:startDestination="@id/splashScreenFragment">
+
+    <fragment
+        android:id="@+id/splashScreenFragment"
+        android:name="com.example.androidjetpack.ui.fragments.SplashScreenFragment"
+        android:label="SplashScreenFragment"
+        tools:layout="@layout/fragment_splash_screen">
+        <action
+            android:id="@+id/go_to_peliculas"
+            app:destination="@id/peliculasFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/peliculasFragment"
+        android:name="com.example.androidjetpack.ui.fragments.PeliculasFragment"
+        android:label="PeliculasFragment"
+        tools:layout="@layout/fragment_peliculas">
+        <action
+            android:id="@+id/go_to_details_pelicula"
+            app:destination="@id/peliculaDetallesFragment" />
+        <action
+            android:id="@+id/go_to_create_pelicula"
+            app:destination="@id/crearPeliculaFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/crearPeliculaFragment"
+        android:name="com.example.androidjetpack.ui.fragments.CrearPeliculaFragment"
+        android:label="CrearPeliculaFragment"
+        tools:layout="@layout/fragment_pelicula_crear" />
+    <fragment
+        android:id="@+id/peliculaDetallesFragment"
+        android:name="com.example.androidjetpack.ui.fragments.PeliculaDetallesFragment"
+        android:label="PeliculaDetallesFragment"
+        tools:layout="@layout/fragment_pelicula_detalles" >
+        <argument
+            android:name="pelicula"
+            app:argType="com.example.androidjetpack.domain.model.Pelicula" />
+    </fragment>
+</navigation>
