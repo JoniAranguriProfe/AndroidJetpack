@@ -1,29 +1,26 @@
 package com.example.androidjetpack.ui.fragments
 
 import android.os.Bundle
-import android.view.*
-import android.widget.ImageView
-import android.widget.TextView
+import android.view.LayoutInflater
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
+import android.view.View
+import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.viewModels
 import com.example.androidjetpack.R
 import com.example.androidjetpack.data.datasource.local.JetpackDatabaseManager
 import com.example.androidjetpack.data.repository.PeliculasRepositoryImpl
+import com.example.androidjetpack.databinding.FragmentPeliculaDetallesBinding
 import com.example.androidjetpack.domain.model.Pelicula
 import com.example.androidjetpack.helpers.ImageManager
 import com.example.androidjetpack.viewmodels.PeliculasViewModel
 import com.example.androidjetpack.viewmodels.factories.PeliculasViewModelFactory
 
 class PeliculaDetallesFragment : BaseFragment() {
-
-    private lateinit var imgThumbnail: ImageView
-    private lateinit var txtTitulo: TextView
-    private lateinit var txtEstrellas: TextView
-    private lateinit var txtGenero: TextView
-    private lateinit var txtFechaLanzamiento: TextView
-    private lateinit var txtLenguaje: TextView
-    private lateinit var txtDescripcion: TextView
     private var pelicula: Pelicula? = null
+    private var binding: FragmentPeliculaDetallesBinding? = null
     private val peliculasViewModel: PeliculasViewModel by viewModels {
         PeliculasViewModelFactory(
             PeliculasRepositoryImpl(
@@ -55,38 +52,22 @@ class PeliculaDetallesFragment : BaseFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        val view = inflater.inflate(R.layout.fragment_pelicula_detalles, container, false)
-        configurarUI(view)
+        binding = FragmentPeliculaDetallesBinding.inflate(inflater, container, false)
         actualizarUI()
         setHasOptionsMenu(true)
 
-        return view
-    }
-
-    private fun configurarUI(view: View) {
-        imgThumbnail = view.findViewById(R.id.imageViewThumbnail)
-        txtTitulo = view.findViewById(R.id.textViewTitulo)
-        txtEstrellas = view.findViewById(R.id.textViewEstrellas)
-        txtGenero = view.findViewById(R.id.textViewGenero)
-        txtFechaLanzamiento = view.findViewById(R.id.textViewFechaLanzamiento)
-        txtLenguaje = view.findViewById(R.id.textViewLenguaje)
-        txtDescripcion = view.findViewById(R.id.textViewDescripcion)
+        return binding?.root
     }
 
     private fun actualizarUI() {
         pelicula?.let {
             cargarThumbnail(it.imagen)
-            txtTitulo.text = it.nombre
-            txtEstrellas.text = it.getCalificacionFormateada()
-            txtGenero.text = it.genero
-            txtFechaLanzamiento.text = it.anio.toString()
-            txtLenguaje.text = it.idioma
-            txtDescripcion.text = it.descripcion
+            binding?.peliculaDataBinding = it
         }
     }
 
     private fun cargarThumbnail(thumbnailUrl: String) {
-        ImageManager.loadImage(thumbnailUrl, imgThumbnail)
+        binding?.imageViewThumbnail?.let { ImageManager.loadImage(thumbnailUrl, it) }
     }
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
@@ -116,5 +97,10 @@ class PeliculaDetallesFragment : BaseFragment() {
 
     private fun volver() {
         requireActivity().supportFragmentManager.popBackStack()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        binding = null
     }
 }
