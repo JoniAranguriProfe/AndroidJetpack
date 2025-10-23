@@ -30,15 +30,7 @@ class PeliculaDetallesFragment : BaseFragment() {
     }
 
     companion object {
-        private const val PELICULA = "Pelicula"
-
-        fun newInstance(pelicula: Pelicula): PeliculaDetallesFragment {
-            return PeliculaDetallesFragment().apply {
-                arguments = Bundle().apply {
-                    putParcelable(PELICULA, pelicula)
-                }
-            }
-        }
+        const val PELICULA = "pelicula"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

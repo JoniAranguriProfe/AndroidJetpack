@@ -5,7 +5,11 @@ import android.view.MenuItem
 import android.view.View
 import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.os.bundleOf
+import androidx.fragment.app.FragmentContainerView
 import androidx.fragment.app.commit
+import androidx.navigation.NavController
+import androidx.navigation.findNavController
 import com.example.androidjetpack.R
 import com.example.androidjetpack.domain.model.Pelicula
 import com.example.androidjetpack.navigation.PeliculasNavigation
@@ -16,14 +20,22 @@ class MainActivity : AppCompatActivity(), BaseViewListener, PeliculasNavigation 
     private lateinit var layoutLoaders: FrameLayout
     private lateinit var fragmentContainerView: FrameLayout
 
+    private lateinit var navController: NavController
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
         setupUI()
         if (savedInstanceState == null) {
-            navigateToSplashScreen()
+            //  navigateToSplashScreen()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        navController = fragmentContainerView.findNavController()
     }
 
     private fun setupUI() {
@@ -43,38 +55,20 @@ class MainActivity : AppCompatActivity(), BaseViewListener, PeliculasNavigation 
     }
 
     override fun navigateToPeliculas() {
-        supportFragmentManager.commit {
-            setReorderingAllowed(true)
-            replace(
-                R.id.fragmentContainerView,
-                PeliculasFragment.newInstance(),
-                PeliculasFragment::class.java.simpleName
-            )
-        }
+        navController.navigate(R.id.go_to_peliculas)
     }
 
     override fun navigateToDetallesPelicula(pelicula: Pelicula) {
-        supportFragmentManager.commit {
-            setReorderingAllowed(true)
-            addToBackStack(null)
-            replace(
-                R.id.fragmentContainerView,
-                PeliculaDetallesFragment.newInstance(pelicula),
-                PeliculaDetallesFragment::class.java.simpleName
+        navController.navigate(
+            R.id.go_to_details_pelicula,
+            bundleOf(
+                PeliculaDetallesFragment.PELICULA to pelicula
             )
-        }
+        )
     }
 
     override fun navigateToCrearPelicula() {
-        supportFragmentManager.commit {
-            setReorderingAllowed(true)
-            addToBackStack(null)
-            replace(
-                R.id.fragmentContainerView,
-                CrearPeliculaFragment.newInstance(),
-                PeliculaDetallesFragment::class.java.simpleName
-            )
-        }
+        navController.navigate(R.id.go_to_create_pelicula)
     }
 
     override fun showLoading(showLoading: Boolean) {
