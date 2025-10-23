@@ -113,7 +113,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:text="@{peliculaDataBinding.anio}"
+                android:text="@{String.valueOf(peliculaDataBinding.anio)}"
                 app:layout_constraintBottom_toBottomOf="@+id/imageViewFecha"
                 app:layout_constraintStart_toEndOf="@+id/imageViewFecha"
                 app:layout_constraintTop_toTopOf="@+id/imageViewFecha"

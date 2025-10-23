@@ -56,7 +56,7 @@ class PeliculaDetallesFragment : BaseFragment() {
         actualizarUI()
         setHasOptionsMenu(true)
 
-        return view
+        return binding?.root
     }
 
     private fun actualizarUI() {
